@@ -13,6 +13,41 @@ body {
   letter-spacing: 0;
 }
 
+.content-section #navbar .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.content-section #navbar .navbar-brand::before {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  content: "";
+}
+
+.blog-section #navbar .navbar-brand::before {
+  background-image: url("/img/penrose-favicon-blog.svg");
+}
+
+.self-acceptance-section #navbar .navbar-brand::before {
+  background-image: url("/img/penrose-favicon-self.svg");
+}
+
+@media (min-width: 992px) {
+  .content-section #navbar > .container,
+  .utility-section #navbar > .container {
+    width: 100%;
+    max-width: none;
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+
+}
+
 #banner {
   background-position: center;
 }
@@ -68,6 +103,17 @@ body {
 
 footer {
   letter-spacing: 0;
+}
+
+.utility-section #banner {
+  background:
+    radial-gradient(ellipse at 18% 22%, rgba(124, 170, 211, 0.34), transparent 38%),
+    radial-gradient(ellipse at 82% 74%, rgba(157, 137, 177, 0.26), transparent 40%),
+    linear-gradient(135deg, #172331 0%, #35485a 52%, #514d60 100%) !important;
+}
+
+.utility-section #banner .mask {
+  background: rgba(7, 12, 20, 0.14) !important;
 }
 
 @media (max-width: 767px) {
@@ -248,17 +294,46 @@ footer {
   font-weight: 500;
 }
 
+.blog-section.section-index #subtitle {
+  font-size: 0;
+}
+
+.blog-section.section-index #subtitle::after {
+  content: "Notes, projects, and things I am learning.";
+  display: inline-block;
+  font-size: clamp(26px, 4vw, 42px);
+  animation: blog-title-fade 1.1s ease-out both;
+}
+
+.blog-section.section-index .typed-cursor {
+  display: none;
+}
+
 .self-acceptance-section.section-index #subtitle {
   font-size: 0;
 }
 
 .self-acceptance-section.section-index #subtitle::after {
-  content: "与自己和解";
+  content: "与自己和解.";
   font-size: clamp(26px, 4vw, 42px);
 }
 
 .self-acceptance-section.section-index .typed-cursor {
   display: none;
+}
+
+@keyframes blog-title-fade {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
 }
 
 @keyframes section-stars-twinkle {
@@ -436,11 +511,13 @@ footer {
 }
 
 .self-library-reader > h2 {
-  margin: 0 0 14px;
+  width: min(760px, 100%);
+  margin: 0 auto 14px;
   color: #eee8f1;
   font-family: Georgia, "Songti SC", STSong, serif;
   font-size: clamp(28px, 4vw, 42px);
   line-height: 1.3;
+  text-align: left;
 }
 
 .self-library-welcome {
@@ -457,6 +534,22 @@ footer {
   font-family: Georgia, "Songti SC", STSong, serif;
   font-size: clamp(32px, 4.5vw, 52px);
   font-weight: 500;
+  transform: translateY(-32px);
+  animation: self-title-fade 1.1s ease-out both;
+}
+
+@keyframes self-title-fade {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(-24px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(-32px);
+  }
 }
 
 .self-library-reader.is-welcome {
@@ -504,7 +597,8 @@ footer {
 }
 
 .self-reader-meta {
-  margin-bottom: 42px;
+  width: min(760px, 100%);
+  margin: 0 auto 42px;
   padding-bottom: 18px;
   border-bottom: 1px solid rgba(220, 202, 229, 0.14);
   color: #a99eaf;
@@ -512,13 +606,96 @@ footer {
 }
 
 .self-reader-body {
+  width: min(760px, 100%);
+  margin-inline: auto;
   color: #eee8f1;
+  font-family: "Songti SC", STSong, SimSun, Georgia, serif;
   font-size: 17px;
-  line-height: 1.95;
+  line-height: 2;
+  overflow-wrap: break-word;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+@media (min-width: 1200px) {
+  .self-library-reader.is-welcome .self-library-welcome {
+    transform: translateX(-160px);
+  }
+
+  .self-library-reader.has-article > h2,
+  .self-library-reader.has-article .self-reader-meta,
+  .self-library-reader.has-article .self-reader-body {
+    transform: translateX(-160px);
+  }
 }
 
 .self-reader-body a {
   color: #c3a5d2;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.self-reader-body p,
+.self-acceptance-section.section-post .markdown-body p {
+  margin: 0 0 0.9em;
+  text-indent: 2em;
+}
+
+.self-reader-body h1,
+.self-reader-body h2,
+.self-reader-body h3,
+.self-reader-body h4,
+.self-acceptance-section.section-post .markdown-body h1,
+.self-acceptance-section.section-post .markdown-body h2,
+.self-acceptance-section.section-post .markdown-body h3,
+.self-acceptance-section.section-post .markdown-body h4 {
+  margin-top: 1.8em;
+  margin-bottom: 0.8em;
+  font-family: Georgia, "Songti SC", STSong, SimSun, serif;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.self-reader-body h2,
+.self-acceptance-section.section-post .markdown-body h2 {
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid rgba(220, 202, 229, 0.12);
+  font-size: 1.45em;
+}
+
+.self-reader-body h3,
+.self-acceptance-section.section-post .markdown-body h3 {
+  font-size: 1.2em;
+}
+
+.self-reader-body blockquote,
+.self-acceptance-section.section-post .markdown-body blockquote {
+  margin: 1.6em 0;
+  padding: 0.2em 0 0.2em 1.25em;
+  border-left: 2px solid #8e709c;
+  color: #bdb1c3;
+  font-style: normal;
+}
+
+.self-reader-body blockquote p,
+.self-acceptance-section.section-post .markdown-body blockquote p,
+.self-reader-body li p,
+.self-acceptance-section.section-post .markdown-body li p {
+  text-indent: 0;
+}
+
+.self-reader-body ul,
+.self-reader-body ol,
+.self-acceptance-section.section-post .markdown-body ul,
+.self-acceptance-section.section-post .markdown-body ol {
+  margin: 1em 0 1.4em;
+  padding-left: 2em;
+}
+
+.self-reader-body li,
+.self-acceptance-section.section-post .markdown-body li {
+  margin: 0.35em 0;
 }
 
 [data-user-color-scheme="light"] .self-library-reader.has-article {
@@ -612,6 +789,16 @@ footer {
   font-family: Georgia, "Times New Roman", "Microsoft YaHei", serif;
 }
 
+.self-acceptance-section.section-post .markdown-body {
+  width: min(760px, 100%);
+  margin-inline: auto;
+  font-family: "Songti SC", STSong, SimSun, Georgia, serif;
+  line-height: 2;
+  overflow-wrap: break-word;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
 .reading-meta {
   display: flex;
   align-items: center;
@@ -655,6 +842,8 @@ footer {
   .section-index #banner::after,
   .section-index #banner .full-bg-img::before,
   .section-index #banner .full-bg-img::after,
+  .blog-section.section-index #subtitle::after,
+  .self-library-welcome h2,
   .self-library-reader.is-welcome::before,
   .self-library-reader.is-welcome::after {
     animation: none;

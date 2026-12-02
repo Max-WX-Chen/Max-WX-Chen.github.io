@@ -4,6 +4,21 @@
   var path = window.location.pathname;
   var isSelfSection = path.startsWith('/self-acceptance/');
   var isBlogSection = path.startsWith('/blog/');
+  var utilityMatch = path.match(/^\/(archives|categories|tags|about)\//);
+
+  if (utilityMatch) {
+    document.body.classList.add('utility-section', 'utility-' + utilityMatch[1]);
+
+    if (utilityMatch[1] === 'categories') {
+      document.querySelectorAll('.category').forEach(function (categoryRow) {
+        var count = categoryRow.querySelector('.category-count span');
+        if (count && Number(count.textContent.trim()) === 0) {
+          categoryRow.remove();
+        }
+      });
+    }
+    return;
+  }
 
   if (!isSelfSection && !isBlogSection) {
     return;
@@ -29,8 +44,8 @@
   if (!isPost) {
     var subtitle = document.getElementById('subtitle');
     if (subtitle && isSelfSection) {
-      subtitle.setAttribute('data-typed-text', '与自己和解');
-      subtitle.textContent = '与自己和解';
+      subtitle.setAttribute('data-typed-text', '与自己和解.');
+      subtitle.textContent = '与自己和解.';
       initSelfLibrary();
     }
     return;
@@ -91,7 +106,7 @@
     var welcome = document.createElement('div');
     welcome.className = 'self-library-welcome';
     var welcomeTitle = document.createElement('h2');
-    welcomeTitle.textContent = '与自己和解';
+    welcomeTitle.textContent = '与自己和解.';
     welcome.appendChild(welcomeTitle);
     reader.appendChild(welcome);
 

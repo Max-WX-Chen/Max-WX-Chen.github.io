@@ -6,7 +6,16 @@
   <title>Max Chen</title>
   <link rel="icon" type="image/svg+xml" href="/img/penrose-favicon.svg">
   <link rel="apple-touch-icon" href="/img/penrose-favicon.png">
+  <link rel="preload" href="/fonts/allura/Allura-Regular.ttf" as="font" type="font/ttf" crossorigin>
   <style>
+    @font-face {
+      font-family: "Allura Web";
+      src: url("/fonts/allura/Allura-Regular.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+    }
+
     :root {
       color-scheme: light dark;
       --bg: #f5f2ec;
@@ -51,9 +60,20 @@
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-size: 18px;
       font-weight: 700;
       letter-spacing: 0;
+    }
+
+    .brand::before {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 20px;
+      background: url("/img/penrose-favicon.svg") center / contain no-repeat;
+      content: "";
     }
 
     nav {
@@ -120,7 +140,7 @@
     }
 
     .title-script {
-      font-family: "Palace Script MT", "Edwardian Script ITC", "Lucida Calligraphy", cursive;
+      font-family: "Palace Script MT", "Allura Web", "Edwardian Script ITC", "Lucida Calligraphy", cursive;
       font-weight: 400;
       animation-name: title-script;
     }
@@ -157,6 +177,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       min-height: 44px;
       padding: 0 18px;
       border: 1px solid var(--line);
@@ -164,6 +185,13 @@
       background: var(--panel);
       color: var(--text);
       backdrop-filter: blur(12px);
+    }
+
+    .button-icon {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      object-fit: contain;
     }
 
     .button.primary {
@@ -233,6 +261,20 @@
       font-weight: 750;
     }
 
+    @media (min-width: 992px) {
+      .page {
+        width: 100%;
+        padding-right: 32px;
+        padding-left: 32px;
+      }
+
+      main {
+        width: min(1180px, 100%);
+        margin-right: auto;
+        margin-left: auto;
+      }
+    }
+
     @media (max-width: 760px) {
       header,
       main {
@@ -293,8 +335,18 @@
           这里是我的个人主页。我会在这里整理项目、学习记录和一些技术文章。
         </p>
         <div class="actions">
-          <a class="button primary" href="/blog/">进入 Blog</a>
-          <a class="button" href="https://github.com/Max-WX-Chen">GitHub</a>
+          <a class="button primary" href="/blog/">
+            <img class="button-icon" src="/img/penrose-favicon-blog.svg" alt="">
+            <span>进入 Blog</span>
+          </a>
+          <a class="button" href="https://github.com/Max-WX-Chen" target="_blank" rel="noopener noreferrer">
+            <img class="button-icon" src="/img/github-mark.svg" alt="">
+            <span>GitHub</span>
+          </a>
+          <a class="button" href="https://leetcode.cn/u/max-wx-chen/" target="_blank" rel="noopener noreferrer">
+            <img class="button-icon" src="/img/leetcode-mark.svg" alt="">
+            <span>LeetCode</span>
+          </a>
         </div>
       </section>
 
